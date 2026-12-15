@@ -20,14 +20,23 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 
 > **兼容性现状（重要）**：`v3.29.3-cap1` 属于 baicyber/P4can-No-Reboot 这条 P4 固件线；它带完整前排座椅和灯光，但**不包含**本仓库 sru6 的 20Hz TLSSC / USB 清理 / 无限召唤多路诊断等自定义修复。其 `seat_control.h`（以及新版灯光运行层）**没有公开源码**，所以目前无法从源码把两者合并成一个包；如果客户要座椅+灯光全功能，优先用本 cap1 基线。
 
-## 我们的自定义实验版：v3.35.3.10-sru7
+## 我们的自定义实验版：v3.35.3.10-sru8
 
-当前自定义版 **`3.35.3.10-sru7`**，基于另一条 P4can-universal 源码线：
+当前自定义版 **`3.35.3.10-sru8`**，基于另一条 P4can-universal 源码线：
 
-- 包含 sru6 的 TLSSC 20Hz / USB 失败清理 / 无限召唤三路修复，以及 sru7 的座椅请求来源位 / 有符号位置修复；
+- 包含 sru6 的 TLSSC 20Hz / USB 失败清理 / 无限召唤三路修复，sru7 的座椅请求来源位 / 有符号位置修复，以及 sru8 的主驾座椅手动控制；
 - 只有旧的副驾座椅记忆和旧灯光模块，**没有** cap1 的完整前排座椅控制和整套新灯光功能。
 
-### 最新版 sru7（副驾座椅请求来源位 + 有符号位置修复）
+### 最新版 sru8（主驾座椅手动控制）
+
+- 新增读取 `0x4E2` VCLEFT_seatStatus page 5（12-bit signed），`/api/seat/stats` 新增 `driverCurrent` / `driverPosFresh` / `driverAction` / `driverTxOk` / `driverTxFail` / `driverYieldCount`。
+- 新增主驾手动按住移动：`POST /api/seat/action?action=manual_start&side=left&mask=0x...`，停止用 `manual_stop&side=left`；`side` 省略时默认 `right`，`cancel` 停两侧。
+- 左侧位：`0x4,0x8`（前后）、`0x40,0x80`（靠背）、`0x400,0x800`（坐垫角度）、`0x4000,0x8000`（升降）；`0x4F3` source=1。
+- 主驾实体开关 `0x3C2` page0 bits8..22 值=2 会让位；外部非零 0x4F3 也会让位。
+- 注意：主驾目前只有手动移动，还没做主驾记忆位 / 前端按钮；未实车验证。
+- 内存/全局变量：app **1,643,588 B（52%）**，全局变量 **150,496 B（45%）**。
+
+### 上一版 sru7（副驾座椅请求来源位 + 有符号位置修复）
 
 - 旧代码组 `0x4F3`（UI_frontSeatRequests）时保留模板 byte3，来源位为 0（INACTIVE）；按 Tesla 2026.26.6.5 信号库，`UI_seatAdjustmentSource` 位于 bit 24..26，必须显式写 1（主驾）/ 2（副驾）。
 - sru7 给旧的副驾记忆 / 微调 / 回位请求统一写 source=2（BOTTOM_BAR_PASSENGER），帧长固定 4 字节；保留 byte3 高 5 位。
@@ -82,6 +91,7 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 
 | 版本 | 主要内容 |
 |---|---|
+| `3.35.3.10-sru8` | 0x4E2 主驾位置 + 0x4F3 左侧位手动控制（source=1）；保留 sru7 |
 | `3.35.3.10-sru7` | 0x4F3 写 source=2（副驾）；0x4E3 page5 有符号 12-bit 解码；保留 sru6 |
 | `3.35.3.10-sru6` | 修复 `sruTick()` 心跳 epoch；保留 sru5 全部内容 |
 | `sru5` | 0x309 仅 CHASSIS；0x3DB/0x3DC 三路接收并同路回发；每路原始坐标诊断 |
@@ -92,7 +102,11 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 
 ## 文件
 
-- `P4can-UNLOCKER-plus-v3.35.3.10-sru7-zhCN-16MB-OTA.bin` — **最新实验版 OTA**（约 1.64 MB）
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru8-zhCN-16MB-OTA.bin` — **最新实验版 OTA**（约 1.64 MB）
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru8-zhCN-16MB-FULLFLASH-REV3.X.merged.bin` — 16 MB 整片镜像（仅救砖）
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru8-source.zip` — sru8 全量源码（不含 `Final-Build` 二进制）
+- `README-P4-sru8.md` — sru8 变更说明
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru7-zhCN-16MB-OTA.bin` — 上一版 OTA（约 1.64 MB）
 - `P4can-UNLOCKER-plus-v3.35.3.10-sru7-zhCN-16MB-FULLFLASH-REV3.X.merged.bin` — 16 MB 整片镜像（从 0x0 烧录，会清空 NVS，仅救砖/首次刷机用）
 - `P4can-UNLOCKER-plus-v3.35.3.10-sru7-source.zip` — sru7 全量源码（不含 `Final-Build` 二进制）
 - `README-P4-sru7.md` — sru7 变更说明
@@ -100,10 +114,13 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 - `README-P4-sru6.md` — sru6 变更说明
 - `P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` / `-ota.bin` — 座椅/灯光可用基线（baicyber 官方 v3.29.3-cap1，客户实测座椅控制与灯光均可用）
 - `README-cap1-seat-baseline.md` — cap1 基线说明与哈希（座椅 + 灯光）
-- `SHA256SUMS.txt` — sru7 + sru6 + cap1 合并校验值
+- `SHA256SUMS.txt` — sru8 + sru7 + sru6 + cap1 合并校验值
 
 SHA256：
 
+- sru8 OTA：`011DCABE9223B3D5AD4DC5582E9FB181C1A0FE9FC87B2B1D043F372E7DD7ABF8`
+- sru8 FULLFLASH：`F34638ACC295D1F9FF985FC80DCB9B4A5EE5F645DEEE84BABB265F5B77DDC231`
+- sru8 源码：`8AA9C320349B14E2CEBFC312A2699BE99DE53D672274C6A158835F658CA1A4DB`
 - sru7 OTA：`4E55A53E2C1CD5CEE422EACC93475C79B0807542285978BF6F64D1CE6E63C409`
 - sru7 FULLFLASH：`82CE686B60B01AA0C71BFC73F0944EF1DBC69711707BE3868CF011789669DDB4`
 - sru7 源码：`8997AEDE34B5FC9C25BA3D889DEC656E8CD24ED5CA3D93DC6998FF840F8A4603`
