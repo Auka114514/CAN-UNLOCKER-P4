@@ -1,4 +1,4 @@
-# P4can-No-Reboot v3.29.3-cap1（REV3 · 16 MB）座椅可用基线
+# P4can-No-Reboot v3.29.3-cap1（REV3 · 16 MB）座椅 / 灯光可用基线
 
 来源：baicyber/P4can-No-Reboot 官方 release `v3.29.3-cap1`（2026-12-05）。
 Release：https://github.com/baicyber/P4can-No-Reboot/releases/tag/v3.29.3-cap1
@@ -6,6 +6,7 @@ Release：https://github.com/baicyber/P4can-No-Reboot/releases/tag/v3.29.3-cap1
 ## 客户实测
 
 - 整片刷入 `P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` 后，**前排座椅控制可用**。
+- 客户进一步确认：**灯光功能也可用**（灯光整页：手动远光、远光爆闪、后雾灯爆闪、动态刹车灯等 cap1 自带功能）。
 - 该固件版本号显示 `v3.29.3-cap1`。
 
 ## 哈希与官方发布一致
