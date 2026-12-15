@@ -4,7 +4,7 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版 · 当前版本 **`3.35.3.10
 
 > 仅用于封闭场地研究与台架测试，请遵守当地法律与车辆保修条款。无限距离召唤会让车辆在无人近距离观察的情况下移动，必须全程人工监控；松手停车仍取决于车机原厂逻辑。
 
-> **座椅控制说明**：若目标是**前排座椅调节 / 记忆**，客户整片刷入 baicyber 官方 `v3.29.3-cap1`（REV3·16MB）后实测座椅控制可用。该版本也是 16MB full file，已归档在本仓库（`P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` / `-ota.bin` / `README-cap1-seat-baseline.md`）。它属于另一条 P4 固件线，**不包含**本仓库 sru6 的 20Hz TLSSC / USB 清理 / 无限召唤多路诊断等自定义修复；本仓库 sru6 只有旧的副驾座椅记忆模块，没有 cap1 的完整前排座椅控制。
+> **座椅 / 灯光基线说明**：客户整片刷入 baicyber 官方 `v3.29.3-cap1`（REV3·16MB）后实测**前排座椅控制和灯光功能均可用**。该版本已归档在本仓库（`P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` / `-ota.bin` / `README-cap1-seat-baseline.md`）。它属于另一条 P4 固件线，**不包含**本仓库 sru6 的 20Hz TLSSC / USB 清理 / 无限召唤多路诊断等自定义修复；本仓库 sru6 基于旧线，灯光/座椅模块较旧，没有 cap1 的完整前排座椅控制和整套灯光功能。
 
 ## 最新版 sru6
 
@@ -66,8 +66,8 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版 · 当前版本 **`3.35.3.10
 - `P4can-UNLOCKER-plus-v3.35.3.10-sru6-zhCN-16MB-FULLFLASH-REV3.X.merged.bin` — 16 MB 整片镜像（从 0x0 烧录，会清空 NVS，仅救砖/首次刷机用）
 - `P4can-UNLOCKER-plus-v3.35.3.10-sru6-source.zip` — sru6 全量源码（含 `P4can-universal-noreboot/`、`android-app/`、`docs/`、`tests/` 等；不含旧 `Final-Build` 二进制）
 - `README-P4-sru6.md` — sru6 变更说明
-- `P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` / `-ota.bin` — 座椅可用基线（baicyber 官方 v3.29.3-cap1，客户实测座椅控制可用）
-- `README-cap1-seat-baseline.md` — cap1 座椅基线说明与哈希
+- `P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` / `-ota.bin` — 座椅/灯光可用基线（baicyber 官方 v3.29.3-cap1，客户实测座椅控制与灯光均可用）
+- `README-cap1-seat-baseline.md` — cap1 基线说明与哈希（座椅 + 灯光）
 - `SHA256SUMS.txt` — sru6 校验值
 
 SHA256：
