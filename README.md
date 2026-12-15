@@ -20,14 +20,22 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 
 > **兼容性现状（重要）**：`v3.29.3-cap1` 属于 baicyber/P4can-No-Reboot 这条 P4 固件线；它带完整前排座椅和灯光，但**不包含**本仓库 sru6 的 20Hz TLSSC / USB 清理 / 无限召唤多路诊断等自定义修复。其 `seat_control.h`（以及新版灯光运行层）**没有公开源码**，所以目前无法从源码把两者合并成一个包；如果客户要座椅+灯光全功能，优先用本 cap1 基线。
 
-## 我们的自定义实验版：v3.35.3.10-sru9
+## 我们的自定义实验版：v3.35.3.10-sru10
 
-当前自定义版 **`3.35.3.10-sru9`**，基于另一条 P4can-universal 源码线：
+当前自定义版 **`3.35.3.10-sru10`**，基于另一条 P4can-universal 源码线：
 
-- 包含 sru6 的 TLSSC 20Hz / USB 失败清理 / 无限召唤三路修复，sru7 的座椅请求来源位 / 有符号位置修复，sru8 的主驾座椅手动控制，以及 sru9 的主驾记忆位 / 回位；
+- 包含 sru6 的 TLSSC 20Hz / USB 失败清理 / 无限召唤三路修复，sru7 的座椅请求来源位 / 有符号位置修复，sru8 的主驾座椅手动控制，sru9 的主驾记忆位 / 回位，以及 sru10 的主驾座椅前端 UI；
 - 只有旧的副驾座椅记忆和旧灯光模块，**没有** cap1 的完整前排座椅控制和整套新灯光功能。
 
-### 最新版 sru9（主驾记忆位 / 回位）
+### 最新版 sru10（主驾座椅前端 UI）
+
+- 中文 P4 座椅页面新增「主驾座椅（手动 + 记忆位）」区：当前四轴、两档已存位、TX/让行统计、保存/回位按钮、8 个按住方向键。
+- 主驾按钮带 `side=left` 调用 sru9 的 API：保存/回位用 `dunocc/docc`、左侧闭环 + source=1；方向键用 `manual_start/manual_stop` + 左侧位。
+- 副驾区域不变；`cancel` 停两侧。前端仅改中文仪表盘，并用 `tools/build_dashboard.py` 重新嵌入 `index_html.h`。
+- 主驾仍不做自动占位 / 自动回位；未实车验证。
+- 内存/全局变量：app **1,645,674 B（52%）**，全局变量 **150,496 B（45%）**。
+
+### 上一版 sru9（主驾记忆位 / 回位）
 
 - `save_unoccupied / save_occupied` 支持 `side=left`：保存 `0x4E2` 的 `driverPos`，写入 NVS `seatmem/dunocc`、`seatmem/docc`。
 - `recall_unoccupied / recall_occupied` 支持 `side=left`：`seatClosedLoopMaskLeftPure` + source=1 的左侧闭环，50 ms 步进、500 tick（25 s）上限；到点发零请求并标记 reached。
@@ -100,6 +108,7 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 
 | 版本 | 主要内容 |
 |---|---|
+| `3.35.3.10-sru10` | 中文前端主驾 Seat 区：当前位置 / 记忆按钮 / 方向键；保留 sru9 |
 | `3.35.3.10-sru9` | 主驾记忆位 dunocc/docc + 左侧闭环回位；保留 sru8 |
 | `3.35.3.10-sru8` | 0x4E2 主驾位置 + 0x4F3 左侧位手动控制（source=1）；保留 sru7 |
 | `3.35.3.10-sru7` | 0x4F3 写 source=2（副驾）；0x4E3 page5 有符号 12-bit 解码；保留 sru6 |
@@ -112,7 +121,11 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 
 ## 文件
 
-- `P4can-UNLOCKER-plus-v3.35.3.10-sru9-zhCN-16MB-OTA.bin` — **最新实验版 OTA**（约 1.64 MB）
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru10-zhCN-16MB-OTA.bin` — **最新实验版 OTA**（约 1.64 MB）
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru10-zhCN-16MB-FULLFLASH-REV3.X.merged.bin` — 16 MB 整片镜像（仅救砖）
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru10-source.zip` — sru10 全量源码
+- `README-P4-sru10.md` — sru10 变更说明
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru9-zhCN-16MB-OTA.bin` — 上一版 OTA
 - `P4can-UNLOCKER-plus-v3.35.3.10-sru9-zhCN-16MB-FULLFLASH-REV3.X.merged.bin` — 16 MB 整片镜像（仅救砖）
 - `P4can-UNLOCKER-plus-v3.35.3.10-sru9-source.zip` — sru9 全量源码
 - `README-P4-sru9.md` — sru9 变更说明
@@ -128,10 +141,13 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 - `README-P4-sru6.md` — sru6 变更说明
 - `P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` / `-ota.bin` — 座椅/灯光可用基线（baicyber 官方 v3.29.3-cap1，客户实测座椅控制与灯光均可用）
 - `README-cap1-seat-baseline.md` — cap1 基线说明与哈希（座椅 + 灯光）
-- `SHA256SUMS.txt` — sru9 + sru8 + sru7 + sru6 + cap1 合并校验值
+- `SHA256SUMS.txt` — sru10 + sru9 + sru8 + sru7 + sru6 + cap1 合并校验值
 
 SHA256：
 
+- sru10 OTA：`7B5303E47672AFBE3343757F4035EBC68F2423F725F7298909D0F4AD07B9980D`
+- sru10 FULLFLASH：`E75438A4F3371FEEECBD3A0CD9276A7CE56F7849704EB8FBF35A39EB81671915`
+- sru10 源码：`CE5EEA43137DCDF8F0C760A615729FC542E850FE7A528281164EB0FD759318F1`
 - sru9 OTA：`F72AB0FEE7EF18499EFB1A3339655674BCABB508AC29BE6722288D94219A9C30`
 - sru9 FULLFLASH：`D7A60076A21C1E97BB1012487A6AFB0493C0D5EE3A97E927013918F91E72354D`
 - sru9 源码：`580C1CD15D94DE74B2D2927B9427F90FD844FFEDE67FBE90D1B737E9C6B4476E`
