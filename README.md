@@ -1,12 +1,33 @@
 # CAN UNLOCKER · ESP32-P4（P4can-UNLOCKER-plus）
 
-ESP32-P4 三路 CAN 车辆增强固件 · 中文版 · 当前版本 **`3.35.3.10-sru6`**。
+ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 
 > 仅用于封闭场地研究与台架测试，请遵守当地法律与车辆保修条款。无限距离召唤会让车辆在无人近距离观察的情况下移动，必须全程人工监控；松手停车仍取决于车机原厂逻辑。
 
-> **座椅 / 灯光基线说明**：客户整片刷入 baicyber 官方 `v3.29.3-cap1`（REV3·16MB）后实测**前排座椅控制和灯光功能均可用**。该版本已归档在本仓库（`P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` / `-ota.bin` / `README-cap1-seat-baseline.md`）。它属于另一条 P4 固件线，**不包含**本仓库 sru6 的 20Hz TLSSC / USB 清理 / 无限召唤多路诊断等自定义修复；本仓库 sru6 基于旧线，灯光/座椅模块较旧，没有 cap1 的完整前排座椅控制和整套灯光功能。
+## 客户已验证全功能可用（推荐给客户）：baicyber 官方 v3.29.3-cap1
 
-## 最新版 sru6
+客户整片刷入 **baicyber 官方 `v3.29.3-cap1`（REV3 · 16MB full）** 后实测：
+
+- **前排座椅调节 / 记忆可用**（主驾、副驾）
+- **灯光功能可用**（AP 手动远光、远光爆闪、后雾灯爆闪、动态刹车灯等）
+
+文件已归档在本仓库：
+
+- `P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` — 客户用的整片镜像，SHA256 `0FF015826AC43A07FF37B82714A0225F0777BD738546C28F3B0604C28BD741DF`
+- `P4can-No-Reboot-v3.29.3-cap1-rev3-16m-ota.bin` — SHA256 `C9A21550AE1BACC77E9BC1BA017E3D51CFDBD7F643BA9F26823BB0807EF7EBEA`
+- `README-cap1-seat-baseline.md` — 说明、注意事项与来源
+- `SHA256SUMS-cap1.txt`
+
+> **兼容性现状（重要）**：`v3.29.3-cap1` 属于 baicyber/P4can-No-Reboot 这条 P4 固件线；它带完整前排座椅和灯光，但**不包含**本仓库 sru6 的 20Hz TLSSC / USB 清理 / 无限召唤多路诊断等自定义修复。其 `seat_control.h`（以及新版灯光运行层）**没有公开源码**，所以目前无法从源码把两者合并成一个包；如果客户要座椅+灯光全功能，优先用本 cap1 基线。
+
+## 我们的自定义实验版：v3.35.3.10-sru6
+
+当前自定义版 **`3.35.3.10-sru6`**，基于另一条 P4can-universal 源码线：
+
+- 包含 sru6 的 TLSSC 20Hz / USB 失败清理 / 无限召唤三路修复；
+- 只有旧的副驾座椅记忆和旧灯光模块，**没有** cap1 的完整前排座椅控制和整套新灯光功能。
+
+### 最新版 sru6
 
 **修复 `summon_range_unlock.h::sruTick()` 持锁后重复获取 `canTxEpochSnapshot()` 导致 epoch 恒为 0、10 Hz 心跳永远不发送的问题。**
 
