@@ -1,0 +1,101 @@
+# CAN UNLOCKER · ESP32-P4（P4can-UNLOCKER-plus）
+
+ESP32-P4 三路 CAN 车辆增强固件 · 中文版 · 当前版本 **`3.35.3.10-sru6`**。
+
+> 仅用于封闭场地研究与台架测试，请遵守当地法律与车辆保修条款。无限距离召唤会让车辆在无人近距离观察的情况下移动，必须全程人工监控；松手停车仍取决于车机原厂逻辑。
+
+## 最新版 sru6
+
+**修复 `summon_range_unlock.h::sruTick()` 持锁后重复获取 `canTxEpochSnapshot()` 导致 epoch 恒为 0、10 Hz 心跳永远不发送的问题。**
+
+- 在已持有 `canTxBarrierMutex` 时直接读取 `canTxBarrierState.epoch`；
+- 内存/全局变量占用：app **1,641,646 B（52%）**，全局变量 **150,432 B（45%）**（编译日志见 `port/compile-p4plus6.log`）；
+- OTA 文件、整片镜像、源码与 SHA256 见下。
+
+## 主要功能和修复
+
+### 无限距离召唤（0x309 → 0x3DB）
+
+- 车辆 GPS `0x309` 只在 **CHASSIS** 上接受；BODY 上同 ID 的 `ID309DAS_object` 不能覆盖车辆坐标；
+- 手机坐标 `0x3DB`、目标点 `0x3DC` 接受 **BODY / CHASSIS / PARTY**，收到后**按原总线回发**补发帧；
+- 原厂 `0x3DB` 每帧到达立即回发，原厂帧 5 秒新鲜期内以 10 Hz 心跳补发，5 秒无原厂帧自动停止；
+- 开关 NVS：`features/sruOn`，默认关闭；页面：设置 → 无限距离召唤；
+- API：`GET /api/summon-range/stats`、`POST /api/summon-range/update?enabled=1|0`；
+- Model Y L 不支持；
+- `/api/summon-range/stats` 含每路诊断：`rx309B/C/P`、`rx3dbB/C/P`、`rx3dcB/C/P`，以及 `raw309B/C/P`、`raw3dbB/C/P`、`raw3dcB/C/P` 原始 hex。
+- 原厂 `0x3DB` 约 10 Hz 时，每帧都会立即回发，`hb` 可能一直为 0；看 `modified` 增长即可（P4 sru5 实车数据确认过）。
+
+### TLSSC 0x331 免重启：20 Hz 持续 Burst
+
+- 20 Hz（50 ms）补发，60 秒窗口，每窗口最多 1200 帧；
+- 窗口内持续 burst；只需开启「TLSSC 恢复」，不再要求先开 Banned Car；
+- 保留缓存、唤醒重开窗、TX 屏障与管理员挂起保护。
+
+### USB 日志模式 / 发送门控（sru3）
+
+- USB 模式切换失败会回滚 `passive`、清 transition、重算 adminHold；supervisor 8 秒硬超时；
+- `GET /api/usb-mode/stats`、`GET /api/usb-mode/normal`、`GET|POST /api/usb-mode/set?passive=0|1`；
+- 若处于 PASSIVE，所有 BODY TX 和无限召唤补发都会被禁止；这是“多个功能一起失效”的总门控。
+
+### 灯光（sru2）
+
+- `0x249` 有拨杆车型的远光爆闪和释放帧条件为 `stalkFresh`（模板新鲜即可），不再被车端回显的 PULL 卡住释放帧。
+
+### 其他模块
+
+- 三路 CAN：BODY（MCP2515）、CHASSIS、PARTY；
+- 灯光/爆闪、后雾灯、Show Mode、SmartShift、副驾座椅记忆、FSD 设置、预加热、自动变道等原有功能保留；
+- 中文仪表盘与 Android 配套 App 源码在源码包的 `android-app/`。
+
+## 版本记录
+
+| 版本 | 主要内容 |
+|---|---|
+| `3.35.3.10-sru6` | 修复 `sruTick()` 心跳 epoch；保留 sru5 全部内容 |
+| `sru5` | 0x309 仅 CHASSIS；0x3DB/0x3DC 三路接收并同路回发；每路原始坐标诊断 |
+| `sru4` | BODY 接收路径补上 `sruObserve()` |
+| `sru3` | USB 模式失败清理真正接入；8 秒超时；`/api/usb-mode/*` 诊断/恢复 |
+| `sru2` | 无限召唤支持 BODY/CHASSIS；0x249 爆闪释放用 `stalkFresh` |
+| `sru` | TLSSC 20 Hz 持续 Burst；无限距离召唤移植 |
+
+## 文件
+
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru6-zhCN-16MB-OTA.bin` — **推荐 OTA 包**（约 1.64 MB）
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru6-zhCN-16MB-FULLFLASH-REV3.X.merged.bin` — 16 MB 整片镜像（从 0x0 烧录，会清空 NVS，仅救砖/首次刷机用）
+- `P4can-UNLOCKER-plus-v3.35.3.10-sru6-source.zip` — sru6 全量源码（含 `P4can-universal-noreboot/`、`android-app/`、`docs/`、`tests/` 等；不含旧 `Final-Build` 二进制）
+- `README-P4-sru6.md` — sru6 变更说明
+- `SHA256SUMS.txt` — 校验值
+
+SHA256：
+
+- OTA：`AB19E04224E925492B97545A31BF5D057E3986644DB858644360DB35FFA1ADB1`
+- FULLFLASH：`8DAA2BCD02DD0D7AD4D71B0DE9009A30C72DDAB474ECC914334C31BA3759B88C`
+- 源码：`D3E74F99E0402487050094FF83012382B8DE23E4ED9B3360A2505F9ACB74DA79`
+
+## 刷机与验证
+
+1. 推荐 OTA：连设备热点 → `http://192.168.4.1/update` → 上传 `...sru6...16MB-OTA.bin`；OTA 保留 NVS 和配置。
+2. 重启后打开 `/api/system/stats` 或关于页，确认固件版本为 **`3.35.3.10-sru6`**。
+3. 检查 `/api/usb-mode/stats`：`passive:false`、`adminHold:false`、`allRunning:true`、`onlineMask:15`、`extraFresh:true`；若 `passive:true` 可请求 `/api/usb-mode/normal`。
+4. 确认车型/配置正确（此前用户车辆为 **Model Y Legacy**）。
+5. 设置 → 无限距离召唤 → 打开开关，再看 `/api/summon-range/stats`：
+   - `enabled:true`、`state:active`；
+   - `rx3dbB` 或 `rx3dbC`（或 P）有增长；
+   - `modified` 增长、`txFail` 接近 0；
+   - `stockM` / `goalM` 不应是 99999（若为 99999，把 `raw309B/C/P`、`raw3dbB/C/P` 发回排查）。
+6. 检查灯光/座椅：`/api/lighting/stats`、`/api/seat/stats`。
+
+FULLFLASH 只在救砖或首次刷机时用；刷完会清空车型、座椅位置、灯光权限和召唤开关，需重新设置。**不要把 FULLFLASH 当 OTA 包。**
+
+## 构建信息
+
+- 芯片：ESP32-P4 **REV3.X（postv3）**，16 MB Flash，C6 协处理器，中文界面；
+- FQBN：`esp32:esp32:esp32p4:ChipVariant=postv3,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio`；
+- Arduino-ESP32 3.3.12；编译日志：app 1,641,646 B（52%），全局变量 150,432 B（45%）；
+- 源码目录：`P4can-universal-noreboot/`（对应本地 `port/P4can-plus-sru`）。
+
+## 来源与声明
+
+- 基于 P4can-universal-noreboot 项目及此前的 0x331/无限召唤移植修改；无限召唤算法参考 Tesla-P4CAN-Ultra 思路。
+- 本仓库为私人仓库；未经授权请勿分发固件或源码。
+- 尚未实车验证；所有 CAN 注入功能都可能影响车辆安全，作者不对使用后果负责。
