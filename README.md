@@ -4,6 +4,28 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 
 > 仅用于封闭场地研究与台架测试，请遵守当地法律与车辆保修条款。无限距离召唤会让车辆在无人近距离观察的情况下移动，必须全程人工监控；松手停车仍取决于车机原厂逻辑。
 
+## 全部固件总览
+
+本仓库归档目前已完成并交付的 ESP32-P4 固件：早期 16 MB P4+C6 基础适配版（中文、英文），自定义 SRU 实验线 `sru`（首版，后称 sru1）至 `sru10`，以及客户已验证的 cap1 基线。完整校验值见 `SHA256SUMS.txt`（共 37 个 `.bin` / `.zip` 文件）。
+
+| 系列 / 版本 | OTA | 16 MB 整片镜像 | 源码 | 说明 |
+|---|---|---|---|---|
+| 早期 16 MB P4+C6 基础版 · 中文 | [OTA](P4can-universal-noreboot.C6.zh-CN.OTA.16MB.REV3.X.bin) | [FULLFLASH](P4can-universal-noreboot.C6.zh-CN.FULLFLASH.16MB.REV3.X.merged.bin) | [完整工程（含中英文）](P4can-universal-noreboot-C6-16MB.zip) | [说明](README-P4-16MB-C6.md) |
+| 早期 16 MB P4+C6 基础版 · 英文 | [OTA](P4can-universal-noreboot.C6.en.OTA.16MB.REV3.X.bin) | [FULLFLASH](P4can-universal-noreboot.C6.en.FULLFLASH.16MB.REV3.X.merged.bin) | [完整工程（含中英文）](P4can-universal-noreboot-C6-16MB.zip) | [说明](README-P4-16MB-C6.md) |
+| `sru`（首版，sru1） | [OTA](P4can-UNLOCKER-plus-SRU-burst-v3.35.3.10-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-SRU-burst-v3.35.3.10-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-SRU-burst-v3.35.3.10-source.zip) | [说明](README-P4-SRU-BURST.md) |
+| `sru2` | [OTA](P4can-UNLOCKER-plus-SRU-burst-v3.35.3.10-sru2-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-SRU-burst-v3.35.3.10-sru2-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-SRU-burst-v3.35.3.10-sru2-source.zip) | [说明](README-P4-sru2.md) |
+| `sru3` | [OTA](P4can-UNLOCKER-plus-v3.35.3.10-sru3-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-v3.35.3.10-sru3-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-v3.35.3.10-sru3-source.zip) | [说明](README-P4-sru3.md) |
+| `sru4` | [OTA](P4can-UNLOCKER-plus-v3.35.3.10-sru4-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-v3.35.3.10-sru4-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-v3.35.3.10-sru4-source.zip) | [说明](README-P4-sru4.md) |
+| `sru5` | [OTA](P4can-UNLOCKER-plus-v3.35.3.10-sru5-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-v3.35.3.10-sru5-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-v3.35.3.10-sru5-source.zip) | [说明](README-P4-sru5.md) |
+| `sru6` | [OTA](P4can-UNLOCKER-plus-v3.35.3.10-sru6-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-v3.35.3.10-sru6-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-v3.35.3.10-sru6-source.zip) | [说明](README-P4-sru6.md) |
+| `sru7` | [OTA](P4can-UNLOCKER-plus-v3.35.3.10-sru7-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-v3.35.3.10-sru7-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-v3.35.3.10-sru7-source.zip) | [说明](README-P4-sru7.md) |
+| `sru8` | [OTA](P4can-UNLOCKER-plus-v3.35.3.10-sru8-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-v3.35.3.10-sru8-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-v3.35.3.10-sru8-source.zip) | [说明](README-P4-sru8.md) |
+| `sru9` | [OTA](P4can-UNLOCKER-plus-v3.35.3.10-sru9-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-v3.35.3.10-sru9-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-v3.35.3.10-sru9-source.zip) | [说明](README-P4-sru9.md) |
+| `sru10`（最新实验版） | [OTA](P4can-UNLOCKER-plus-v3.35.3.10-sru10-zhCN-16MB-OTA.bin) | [FULLFLASH](P4can-UNLOCKER-plus-v3.35.3.10-sru10-zhCN-16MB-FULLFLASH-REV3.X.merged.bin) | [源码 ZIP](P4can-UNLOCKER-plus-v3.35.3.10-sru10-source.zip) | [说明](README-P4-sru10.md) |
+| `cap1` 客户验证基线（baicyber 官方） | [OTA](P4can-No-Reboot-v3.29.3-cap1-rev3-16m-ota.bin) | [完整镜像](P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin) | 无公开源码 | [说明](README-cap1-seat-baseline.md) |
+
+> `sru5` 当时的交付目录只包含 OTA；本次归档从其同一次构建的产物中补入 16 MB 整片镜像，并计入校验值。早期 16 MB 基础版与 `sru1`–`sru5` 是历史版本；客户全功能优先用 `cap1`，自定义实验线的最新版是 `sru10`。
+
 ## 客户已验证全功能可用（推荐给客户）：baicyber 官方 v3.29.3-cap1
 
 客户整片刷入 **baicyber 官方 `v3.29.3-cap1`（REV3 · 16MB full）** 后实测：
@@ -18,7 +40,7 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 - `README-cap1-seat-baseline.md` — 说明、注意事项与来源
 - `SHA256SUMS-cap1.txt`
 
-> **兼容性现状（重要）**：`v3.29.3-cap1` 属于 baicyber/P4can-No-Reboot 这条 P4 固件线；它带完整前排座椅和灯光，但**不包含**本仓库 sru6 的 20Hz TLSSC / USB 清理 / 无限召唤多路诊断等自定义修复。其 `seat_control.h`（以及新版灯光运行层）**没有公开源码**，所以目前无法从源码把两者合并成一个包；如果客户要座椅+灯光全功能，优先用本 cap1 基线。
+> **兼容性现状（重要）**：`v3.29.3-cap1` 属于 baicyber/P4can-No-Reboot 这条 P4 固件线；它带完整前排座椅和灯光，但**不包含**自定义 SRU 系列的 20Hz TLSSC / USB 清理 / 无限召唤多路诊断等修复。其 `seat_control.h`（以及新版灯光运行层）**没有公开源码**，所以目前无法从源码把两者合并成一个包；如果客户要座椅+灯光全功能，优先用本 cap1 基线。
 
 ## 我们的自定义实验版：v3.35.3.10-sru10
 
@@ -69,6 +91,10 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 - 内存/全局变量占用：app **1,641,646 B（52%）**，全局变量 **150,432 B（45%）**（编译日志见 `port/compile-p4plus6.log`）；
 - OTA 文件、整片镜像、源码与 SHA256 见下。
 
+### 更早的 SRU 实验版（sru1–sru5）
+
+`sru`（首版，索引中简称 sru1）至 sru5 是这条自定义实验线的历史迭代。对应 OTA、整片、全量源码、变更说明与 SHA256 校验值均已归档，文件链接见上方「全部固件总览」。这些早期版本仅用于保留演进记录和问题回溯，不代表当前推荐版本。
+
 ## 主要功能和修复
 
 ### 无限距离召唤（0x309 → 0x3DB）
@@ -108,6 +134,7 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 
 | 版本 | 主要内容 |
 |---|---|
+| 16 MB P4+C6 基础版 `3.35.3.10` | 早期 16 MB P4+C6 适配，中英文双语；早于 SRU 实验线 |
 | `3.35.3.10-sru10` | 中文前端主驾 Seat 区：当前位置 / 记忆按钮 / 方向键；保留 sru9 |
 | `3.35.3.10-sru9` | 主驾记忆位 dunocc/docc + 左侧闭环回位；保留 sru8 |
 | `3.35.3.10-sru8` | 0x4E2 主驾位置 + 0x4F3 左侧位手动控制（source=1）；保留 sru7 |
@@ -120,6 +147,8 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 | `sru` | TLSSC 20 Hz 持续 Burst；无限距离召唤移植 |
 
 ## 文件
+
+以下为最新版及近期版本明细；全部版本（含早期 16 MB 与 sru1–sru5）的链接见上方「全部固件总览」。
 
 - `P4can-UNLOCKER-plus-v3.35.3.10-sru10-zhCN-16MB-OTA.bin` — **最新实验版 OTA**（约 1.64 MB）
 - `P4can-UNLOCKER-plus-v3.35.3.10-sru10-zhCN-16MB-FULLFLASH-REV3.X.merged.bin` — 16 MB 整片镜像（仅救砖）
@@ -141,7 +170,7 @@ ESP32-P4 三路 CAN 车辆增强固件 · 中文版。
 - `README-P4-sru6.md` — sru6 变更说明
 - `P4can-No-Reboot-v3.29.3-cap1-rev3-16m-full.bin` / `-ota.bin` — 座椅/灯光可用基线（baicyber 官方 v3.29.3-cap1，客户实测座椅控制与灯光均可用）
 - `README-cap1-seat-baseline.md` — cap1 基线说明与哈希（座椅 + 灯光）
-- `SHA256SUMS.txt` — sru10 + sru9 + sru8 + sru7 + sru6 + cap1 合并校验值
+- `SHA256SUMS.txt` — 全部归档固件的合并校验值（37 项，含早期 16 MB 与 sru1–sru10）
 
 SHA256：
 
@@ -161,8 +190,8 @@ SHA256：
 
 ## 刷机与验证
 
-1. 推荐 OTA：连设备热点 → `http://192.168.4.1/update` → 上传 `...sru6...16MB-OTA.bin`；OTA 保留 NVS 和配置。
-2. 重启后打开 `/api/system/stats` 或关于页，确认固件版本为 **`3.35.3.10-sru6`**。
+1. 推荐 OTA：连设备热点 → `http://192.168.4.1/update` → 上传最新 `...sru10...16MB-OTA.bin`；OTA 保留 NVS 和配置。
+2. 重启后打开 `/api/system/stats` 或关于页，确认固件版本为 **`3.35.3.10-sru10`**。
 3. 检查 `/api/usb-mode/stats`：`passive:false`、`adminHold:false`、`allRunning:true`、`onlineMask:15`、`extraFresh:true`；若 `passive:true` 可请求 `/api/usb-mode/normal`。
 4. 确认车型/配置正确（此前用户车辆为 **Model Y Legacy**）。
 5. 设置 → 无限距离召唤 → 打开开关，再看 `/api/summon-range/stats`：
@@ -178,8 +207,8 @@ FULLFLASH 只在救砖或首次刷机时用；刷完会清空车型、座椅位�
 
 - 芯片：ESP32-P4 **REV3.X（postv3）**，16 MB Flash，C6 协处理器，中文界面；
 - FQBN：`esp32:esp32:esp32p4:ChipVariant=postv3,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio`；
-- Arduino-ESP32 3.3.12；编译日志：app 1,641,646 B（52%），全局变量 150,432 B（45%）；
-- 源码目录：`P4can-universal-noreboot/`（对应本地 `port/P4can-plus-sru`）。
+- Arduino-ESP32 3.3.12；sru10 编译：app 1,645,674 B（52%），全局变量 150,496 B（45%）（详见 `README-P4-sru10.md`）；
+- 源码归档：`P4can-UNLOCKER-plus-v3.35.3.10-sru10-source.zip`（根目录 `P4can-universal-noreboot/`）。
 
 ## 来源与声明
 
